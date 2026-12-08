@@ -87,7 +87,7 @@ const btn = {
   background: "#fff", color: "#111", fontSize: 14,
 };
 
-export default function Studio({ user }) {
+export default function Studio({ user, apply }) {
   const [skin, setSkin] = useState(SKINS[1]);
   const [items, setItems] = useState({});
   const [active, setActive] = useState("ust");
@@ -125,6 +125,8 @@ export default function Studio({ user }) {
     }, 800);
     return () => clearTimeout(t);
   }, [skin, body, loaded]);
+
+  useEffect(() => { if (apply && loaded) applyOutfit(apply); }, [apply, loaded]);
 
   const loadOutfits = async () => {
     const { data } = await supabase
@@ -215,7 +217,7 @@ export default function Studio({ user }) {
 
   return (
     <div onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}
-      style={{ position: "fixed", inset: 0, background: "#1a1a1a", touchAction: "none", overflow: "hidden" }}>
+      style={{ position: "absolute", inset: 0, background: "#1a1a1a", touchAction: "none", overflow: "hidden" }}>
       <Canvas style={{ position: "absolute", inset: 0 }} camera={{ position: [0, 1, 4], fov: 40 }}>
         <Environment preset="studio" />
         <group rotation-y={(angle * Math.PI) / 180} scale={[body.genislik, body.boy, body.genislik]}>
